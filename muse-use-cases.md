@@ -26,7 +26,7 @@
 ## Health & Coverage
 
 1. Organising HSA receipts — filing everything into Dropbox by year, reconciling providers, and keeping two totals to choose between when I claim.
-2. Building an editable PPO vs HDHP health plan comparison, with scenarios and a break-even view, to share with a friend.
+2. Building an editable PPO vs HDHP health plan comparison, with scenarios and a break-even view, to share with a friend — [PPO+ vs HDHP Plan Comparison](https://rkrules.github.io/ai-apps/ppo-vs-hdhp-plan-comparison.html)
 3. Evaluating a health-testing membership against an offer on my card, checking whether a discount code would lose the credit.
 4. Researching disc-bulge recovery, compiling video protocols, and tracking physical therapy and doctor appointments.
 
