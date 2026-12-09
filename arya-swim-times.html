@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Swim Times</title>
+<style>
+  :root{
+    --bg:#f4f8f9; --surface:#ffffff; --surface-muted:#eaf2f4;
+    --text:#17323a; --muted:#5b737c; --border:#cfdde1;
+    --accent:#0e7c86; --accent-soft:#e0f2f3; --pb:#b8860b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1b1f; --surface:#15262b; --surface-muted:#1c3239;
+      --text:#e6f0f2; --muted:#9db4ba; --border:#2e454d;
+      --accent:#3ec6d3; --accent-soft:#173a40; --pb:#e0aa3e;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+  header{margin-bottom:8px}
+  h1{font-size:1.7rem;margin:0 0 2px}
+  .sub{color:var(--muted);margin:0}
+  .snapshot{margin:14px 0 22px;padding:10px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;font-size:.92rem}
+  h2{font-size:1.15rem;margin:28px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:4px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+  .card .event{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+  .card .time{font-size:1.5rem;font-weight:700;margin:2px 0}
+  .card .when{color:var(--muted);font-size:.85rem}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;color:var(--pb);border:1px solid var(--pb);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle}
+  .seed-note{font-size:.8rem;color:var(--muted)}
+  section.progress-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  section.progress-card h3{margin:0 0 2px;font-size:1.02rem}
+  section.progress-card .summary{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+  ul.swims{list-style:none;margin:0;padding:0}
+  ul.swims li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:7px 0;border-top:1px solid var(--border)}
+  ul.swims li:first-child{border-top:none}
+  ul.swims .date{min-width:118px;color:var(--muted)}
+  ul.swims .t{font-weight:700;min-width:56px}
+  .delta{font-size:.88rem}
+  .faster{color:var(--accent);font-weight:600}
+  .slower{color:var(--muted)}
+  .undated{margin-top:10px;padding:10px 12px;background:var(--surface-muted);border-radius:8px;font-size:.92rem}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);font-size:.95rem}
+  th{background:var(--surface-muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td.t{font-weight:700;white-space:nowrap}
+  footer{margin-top:32px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>🏊 Arya Swim Times</h1>
+    <p class="sub">Arya Kiran (8) &middot; Girls 9&ndash;10 &middot; All times in yards (Y)</p>
+  </header>
+
+  <p class="snapshot">📸 <strong>Shareable snapshot</strong> &mdash; a fixed copy of Arya&rsquo;s swim-times log as of <strong>Dec 9, 2026</strong>. Newer times may have been added to the live tracker since this snapshot was taken.</p>
+
+  <h2>Personal bests</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="event">25 Free</div>
+      <div class="time">22.53</div>
+      <div class="when">Jul 29, 2026</div>
+    </div>
+    <div class="card">
+      <div class="event">25 Back</div>
+      <div class="time">22.70</div>
+      <div class="when">Jul 29, 2026 &middot; medley leg</div>
+    </div>
+    <div class="card">
+      <div class="event">25 Breast</div>
+      <div class="time">42.01</div>
+      <div class="when">Jul 20, 2026</div>
+    </div>
+    <div class="card">
+      <div class="event">50 Free</div>
+      <div class="time">49.33</div>
+      <div class="when">Seed time (undated)<br><span class="seed-note">Best dated swim: 58.00 on Dec 6, 2026</span></div>
+    </div>
+  </div>
+
+  <h2>Progress by style</h2>
+
+  <section class="progress-card">
+    <h3>25 Free</h3>
+    <p class="summary">Best 22.53 &middot; 0.22 faster than her first swim (22.75)</p>
+    <ul class="swims">
+      <li><span class="date">Jul 20, 2026</span><span class="t">22.75</span><span class="delta slower">first recorded swim</span></li>
+      <li><span class="date">Jul 29, 2026</span><span class="t">22.53</span><span class="delta faster">0.22 faster than the swim before</span><span class="badge">BEST</span></li>
+    </ul>
+  </section>
+
+  <section class="progress-card">
+    <h3>25 Back</h3>
+    <p class="summary">Best 22.70 &middot; 4.18 faster than her first swim (26.88)</p>
+    <ul class="swims">
+      <li><span class="date">Feb 7, 2026</span><span class="t">26.88</span><span class="delta slower">first recorded swim</span></li>
+      <li><span class="date">Jul 20, 2026</span><span class="t">26.78</span><span class="delta faster">0.10 faster than the swim before</span></li>
+      <li><span class="date">Jul 29, 2026</span><span class="t">22.70</span><span class="delta faster">4.08 faster than the swim before</span><span class="badge">BEST</span><span class="delta slower">medley leg</span></li>
+    </ul>
+  </section>
+
+  <section class="progress-card">
+    <h3>25 Breast</h3>
+    <p class="summary">Best 42.01 &middot; 1 dated swim</p>
+    <ul class="swims">
+      <li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="delta slower">first recorded swim</span><span class="badge">BEST</span></li>
+    </ul>
+  </section>
+
+  <section class="progress-card">
+    <h3>50 Free</h3>
+    <p class="summary">Best 49.33 (undated seed time) &middot; 1 dated swim</p>
+    <ul class="swims">
+      <li><span class="date">Dec 6, 2026</span><span class="t">58.00</span><span class="delta slower">first dated swim &middot; reported as 58 seconds</span></li>
+    </ul>
+    <div class="undated"><strong>Undated &mdash; from the meet sheet:</strong> 49.33 seed time <span class="badge">BEST</span><br>
+    <span class="seed-note">The seed time has no date, so it is not part of the chronological sequence above and no progress is calculated from it.</span></div>
+  </section>
+
+  <h2>Full log</h2>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>Style / Event</th><th>Timing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dec 6, 2026</td><td>50 Free</td><td class="t">58.00</td></tr>
+      <tr><td>Jul 29, 2026</td><td>25 Free</td><td class="t">22.53</td></tr>
+      <tr><td>Jul 29, 2026</td><td>25 Back (medley leg)</td><td class="t">22.70</td></tr>
+      <tr><td>Jul 20, 2026</td><td>25 Breast</td><td class="t">42.01</td></tr>
+      <tr><td>Jul 20, 2026</td><td>25 Back</td><td class="t">26.78</td></tr>
+      <tr><td>Jul 20, 2026</td><td>25 Free</td><td class="t">22.75</td></tr>
+      <tr><td>Feb 7, 2026</td><td>25 Back</td><td class="t">26.88</td></tr>
+      <tr><td>&mdash; (undated)</td><td>50 Free &middot; seed time</td><td class="t">49.33</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Meet entries</h2>
+  <table>
+    <thead>
+      <tr><th>Event</th><th>Race</th><th>Seed time</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>#11</td><td>50 Free</td><td class="t">49.33Y</td></tr>
+      <tr><td>#41</td><td>25 Fly</td><td class="t">NT</td></tr>
+      <tr><td>#49</td><td>50 Breast</td><td class="t">NT</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top:8px">NT = no seed time on the entry sheet.</p>
+
+  <footer>Snapshot date: Dec 9, 2026 &middot; Arya Swim Times</footer>
+</main>
+</body>
+</html>
