@@ -30,7 +30,6 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
   .chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
   .chip strong{color:var(--text)}
-  .snapshot{margin:14px 0 6px;padding:10px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;font-size:.92rem}
   h2{font-size:1.18rem;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
   h2::after{content:"";flex:1;border-bottom:2px solid var(--accent);opacity:.45}
   /* personal bests board */
@@ -57,7 +56,6 @@
   svg.chart .vlabel{fill:var(--text);font-size:12.5px;font-weight:700}
   svg.chart .dlabel{fill:var(--muted);font-size:11px}
   svg.chart .ylabel{fill:var(--muted);font-size:10.5px}
-  .chart-note{color:var(--muted);font-size:.85rem;margin:8px 2px 2px}
   ul.swims{list-style:none;margin:12px 0 0;padding:0}
   ul.swims li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:7px 0;border-top:1px solid var(--border)}
   ul.swims .date{min-width:118px;color:var(--muted)}
@@ -73,7 +71,6 @@
   th{background:var(--surface-muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
   tr:last-child td{border-bottom:none}
   td.t{font-weight:700;white-space:nowrap}
-  footer{margin-top:34px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
@@ -92,8 +89,6 @@
     <span class="chip"><strong>1</strong> seed time</span>
     <span class="chip">Latest: <strong>Dec 6, 2026</strong></span>
   </div>
-
-  <p class="snapshot">📸 <strong>Shareable snapshot</strong> &mdash; a fixed copy of Arya&rsquo;s swim-times log as of <strong>Dec 9, 2026</strong>, matching the live tracker in Muse. Newer times may have been added to the live tracker since this snapshot was taken.</p>
 
   <h2>Personal bests</h2>
   <div class="cards">
@@ -201,7 +196,6 @@
       <text x="294.0" y="77.0" class="vlabel" text-anchor="middle">42.01</text>
       <text x="294.0" y="178" class="dlabel" text-anchor="middle">Jul 20, 2026</text>
       </svg>
-      <p class="chart-note">Only one dated swim so far — the line will appear as more swims are added.</p>
     </div>
     <ul class="swims">
       <li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span></li>
@@ -226,13 +220,11 @@
       <text x="294.0" y="77.0" class="vlabel" text-anchor="middle">58.00</text>
       <text x="294.0" y="178" class="dlabel" text-anchor="middle">Dec 6, 2026</text>
       </svg>
-      <p class="chart-note">Only one dated swim so far — the line will appear as more swims are added. The undated 49.33 seed time is not plotted.</p>
     </div>
     <ul class="swims">
       <li><span class="date">Dec 6, 2026</span><span class="t">58.00</span><span class="delta slower">first dated swim &middot; reported as 58 seconds</span></li>
     </ul>
-    <div class="undated"><strong>Undated &mdash; from the meet sheet:</strong> 49.33 seed time <span class="badge">BEST</span><br>
-    <span class="seed-note">The seed time has no date, so it is shown separately: it is not a point on the chart, not part of the chronological sequence above, and no progress is calculated from it.</span></div>
+    <div class="undated"><strong>Undated &mdash; from the meet sheet:</strong> 49.33 seed time <span class="badge">BEST</span></div>
   </section>
 
   <h2>Full log</h2>
@@ -267,9 +259,6 @@
     </tbody>
   </table>
   </div>
-  <p class="sub seed-note" style="margin-top:8px">NT = no seed time on the entry sheet.</p>
-
-  <footer>Snapshot date: Dec 9, 2026 &middot; Arya Swim Times &middot; Charts show dated swims only, in date order &mdash; lower is faster.</footer>
 </main>
 </body>
 </html>
