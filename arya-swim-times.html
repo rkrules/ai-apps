@@ -6,80 +6,114 @@
 <title>Arya Swim Times</title>
 <style>
   :root{
-    --bg:#f4f8f9; --surface:#ffffff; --surface-muted:#eaf2f4;
-    --text:#17323a; --muted:#5b737c; --border:#cfdde1;
-    --accent:#0e7c86; --accent-soft:#e0f2f3; --pb:#b8860b;
+    --bg:#f2f7f8; --surface:#ffffff; --surface-muted:#e9f2f4;
+    --text:#14313a; --muted:#5b737c; --border:#cfdde1;
+    --accent:#0e7c86; --accent-dark:#0a5d64; --accent-soft:#dff2f3;
+    --on-accent:#ffffff; --pb:#b8860b; --chart-grid:#d7e4e7;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#0d1b1f; --surface:#15262b; --surface-muted:#1c3239;
-      --text:#e6f0f2; --muted:#9db4ba; --border:#2e454d;
-      --accent:#3ec6d3; --accent-soft:#173a40; --pb:#e0aa3e;
+      --bg:#0c191d; --surface:#14252a; --surface-muted:#1b3037;
+      --text:#e7f1f3; --muted:#9db4ba; --border:#2d454e;
+      --accent:#3ec6d3; --accent-dark:#8adfe8; --accent-soft:#173a40;
+      --on-accent:#04222b; --pb:#e0aa3e; --chart-grid:#2d454e;
     }
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-  header{margin-bottom:8px}
-  h1{font-size:1.7rem;margin:0 0 2px}
-  .sub{color:var(--muted);margin:0}
-  .snapshot{margin:14px 0 22px;padding:10px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;font-size:.92rem}
-  h2{font-size:1.15rem;margin:28px 0 10px;border-bottom:2px solid var(--accent);padding-bottom:4px}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-  .card .event{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
-  .card .time{font-size:1.5rem;font-weight:700;margin:2px 0}
+  main{max-width:780px;margin:0 auto;padding:20px 16px 52px}
+  /* header, like the tracker */
+  .hero{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:var(--on-accent);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+  .hero .icon{font-size:2rem;background:rgba(255,255,255,.18);border-radius:12px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none}
+  .hero h1{font-size:1.65rem;margin:0;line-height:1.15}
+  .hero p{margin:3px 0 0;opacity:.88;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+  .chip strong{color:var(--text)}
+  .snapshot{margin:14px 0 6px;padding:10px 14px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;font-size:.92rem}
+  h2{font-size:1.18rem;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+  h2::after{content:"";flex:1;border-bottom:2px solid var(--accent);opacity:.45}
+  /* personal bests board */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:12px;padding:12px 14px}
+  .card .event{color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .card .time{font-size:1.65rem;font-weight:800;margin:2px 0;color:var(--accent-dark)}
   .card .when{color:var(--muted);font-size:.85rem}
-  .badge{display:inline-block;font-size:.72rem;font-weight:700;color:var(--pb);border:1px solid var(--pb);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle}
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.03em;color:var(--pb);border:1.5px solid var(--pb);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle}
   .seed-note{font-size:.8rem;color:var(--muted)}
-  section.progress-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
-  section.progress-card h3{margin:0 0 2px;font-size:1.02rem}
-  section.progress-card .summary{color:var(--muted);font-size:.9rem;margin:0 0 8px}
-  ul.swims{list-style:none;margin:0;padding:0}
-  ul.swims li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:7px 0;border-top:1px solid var(--border)}
-  ul.swims li:first-child{border-top:none}
+  /* progress by style */
+  section.progress-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,50,60,.06)}
+  .pc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
+  .pc-head h3{margin:0;font-size:1.08rem}
+  .pc-best{text-align:right}
+  .pc-best .b{font-size:1.35rem;font-weight:800;color:var(--accent-dark)}
+  .pc-best .l{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  section.progress-card .summary{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
+  .chart-wrap{background:var(--surface-muted);border-radius:10px;padding:8px 6px 2px}
+  svg.chart{width:100%;height:auto;display:block}
+  svg.chart .grid{stroke:var(--chart-grid);stroke-width:1}
+  svg.chart .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+  svg.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+  svg.chart .vlabel{fill:var(--text);font-size:12.5px;font-weight:700}
+  svg.chart .dlabel{fill:var(--muted);font-size:11px}
+  svg.chart .ylabel{fill:var(--muted);font-size:10.5px}
+  .chart-note{color:var(--muted);font-size:.85rem;margin:8px 2px 2px}
+  ul.swims{list-style:none;margin:12px 0 0;padding:0}
+  ul.swims li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:7px 0;border-top:1px solid var(--border)}
   ul.swims .date{min-width:118px;color:var(--muted)}
-  ul.swims .t{font-weight:700;min-width:56px}
+  ul.swims .t{font-weight:700;min-width:52px}
   .delta{font-size:.88rem}
   .faster{color:var(--accent);font-weight:600}
   .slower{color:var(--muted)}
-  .undated{margin-top:10px;padding:10px 12px;background:var(--surface-muted);border-radius:8px;font-size:.92rem}
-  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .undated{margin-top:12px;padding:10px 12px;background:var(--surface-muted);border-radius:8px;font-size:.92rem}
+  /* tables */
+  .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto}
+  table{width:100%;border-collapse:collapse}
   th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);font-size:.95rem}
   th{background:var(--surface-muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
   tr:last-child td{border-bottom:none}
   td.t{font-weight:700;white-space:nowrap}
-  footer{margin-top:32px;color:var(--muted);font-size:.85rem}
+  footer{margin-top:34px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>🏊 Arya Swim Times</h1>
-    <p class="sub">Arya Kiran (8) &middot; Girls 9&ndash;10 &middot; All times in yards (Y)</p>
-  </header>
+  <div class="hero">
+    <div class="icon">🏊</div>
+    <div>
+      <h1>Arya Swim Times</h1>
+      <p>Arya Kiran (8) &middot; Girls 9&ndash;10 &middot; All times in yards (Y)</p>
+    </div>
+  </div>
 
-  <p class="snapshot">📸 <strong>Shareable snapshot</strong> &mdash; a fixed copy of Arya&rsquo;s swim-times log as of <strong>Dec 9, 2026</strong>. Newer times may have been added to the live tracker since this snapshot was taken.</p>
+  <div class="chips">
+    <span class="chip"><strong>7</strong> dated swims</span>
+    <span class="chip"><strong>4</strong> events with times</span>
+    <span class="chip"><strong>1</strong> seed time</span>
+    <span class="chip">Latest: <strong>Dec 6, 2026</strong></span>
+  </div>
+
+  <p class="snapshot">📸 <strong>Shareable snapshot</strong> &mdash; a fixed copy of Arya&rsquo;s swim-times log as of <strong>Dec 9, 2026</strong>, matching the live tracker in Muse. Newer times may have been added to the live tracker since this snapshot was taken.</p>
 
   <h2>Personal bests</h2>
   <div class="cards">
     <div class="card">
-      <div class="event">25 Free</div>
+      <div class="event">25 Free &middot; Y</div>
       <div class="time">22.53</div>
       <div class="when">Jul 29, 2026</div>
     </div>
     <div class="card">
-      <div class="event">25 Back</div>
+      <div class="event">25 Back &middot; Y</div>
       <div class="time">22.70</div>
       <div class="when">Jul 29, 2026 &middot; medley leg</div>
     </div>
     <div class="card">
-      <div class="event">25 Breast</div>
+      <div class="event">25 Breast &middot; Y</div>
       <div class="time">42.01</div>
       <div class="when">Jul 20, 2026</div>
     </div>
     <div class="card">
-      <div class="event">50 Free</div>
+      <div class="event">50 Free &middot; Y</div>
       <div class="time">49.33</div>
       <div class="when">Seed time (undated)<br><span class="seed-note">Best dated swim: 58.00 on Dec 6, 2026</span></div>
     </div>
@@ -88,43 +122,121 @@
   <h2>Progress by style</h2>
 
   <section class="progress-card">
-    <h3>25 Free</h3>
-    <p class="summary">Best 22.53 &middot; 0.22 faster than her first swim (22.75)</p>
+    <div class="pc-head">
+      <h3>25 Free &middot; Y</h3>
+      <div class="pc-best"><span class="l">Best</span><span class="b">22.53</span></div>
+    </div>
+    <p class="summary">2 dated swims &middot; 0.22 faster than her first swim (22.75)</p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart">
+      <line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/>
+      <text x="40" y="23.5" class="ylabel" text-anchor="end">21.53</text>
+      <line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/>
+      <text x="40" y="91.5" class="ylabel" text-anchor="end">22.64</text>
+      <line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/>
+      <text x="40" y="159.5" class="ylabel" text-anchor="end">23.75</text>
+      <polyline points="92.0,94.7 496.0,81.3" class="line"/>
+      <circle cx="92.0" cy="94.7" r="5" class="dot"/>
+      <text x="92.0" y="83.7" class="vlabel" text-anchor="middle">22.75</text>
+      <text x="92.0" y="178" class="dlabel" text-anchor="middle">Jul 20, 2026</text>
+      <circle cx="496.0" cy="81.3" r="5" class="dot"/>
+      <text x="496.0" y="70.3" class="vlabel" text-anchor="middle">22.53</text>
+      <text x="496.0" y="178" class="dlabel" text-anchor="middle">Jul 29, 2026</text>
+      </svg>
+    </div>
     <ul class="swims">
-      <li><span class="date">Jul 20, 2026</span><span class="t">22.75</span><span class="delta slower">first recorded swim</span></li>
-      <li><span class="date">Jul 29, 2026</span><span class="t">22.53</span><span class="delta faster">0.22 faster than the swim before</span><span class="badge">BEST</span></li>
+      <li><span class="date">Jul 20, 2026</span><span class="t">22.75</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span></li>
+      <li><span class="date">Jul 29, 2026</span><span class="t">22.53</span><span class="delta faster">0.22 faster than the swim before</span><span class="badge">PB</span></li>
     </ul>
   </section>
 
   <section class="progress-card">
-    <h3>25 Back</h3>
-    <p class="summary">Best 22.70 &middot; 4.18 faster than her first swim (26.88)</p>
+    <div class="pc-head">
+      <h3>25 Back &middot; Y</h3>
+      <div class="pc-best"><span class="l">Best</span><span class="b">22.70</span></div>
+    </div>
+    <p class="summary">3 dated swims &middot; 4.18 faster than her first swim (26.88)</p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart">
+      <line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/>
+      <text x="40" y="23.5" class="ylabel" text-anchor="end">21.66</text>
+      <line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/>
+      <text x="40" y="91.5" class="ylabel" text-anchor="end">24.79</text>
+      <line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/>
+      <text x="40" y="159.5" class="ylabel" text-anchor="end">27.92</text>
+      <polyline points="92.0,133.3 294.0,131.2 496.0,42.7" class="line"/>
+      <circle cx="92.0" cy="133.3" r="5" class="dot"/>
+      <text x="92.0" y="122.3" class="vlabel" text-anchor="middle">26.88</text>
+      <text x="92.0" y="178" class="dlabel" text-anchor="middle">Feb 7, 2026</text>
+      <circle cx="294.0" cy="131.2" r="5" class="dot"/>
+      <text x="294.0" y="120.2" class="vlabel" text-anchor="middle">26.78</text>
+      <text x="294.0" y="178" class="dlabel" text-anchor="middle">Jul 20, 2026</text>
+      <circle cx="496.0" cy="42.7" r="5" class="dot"/>
+      <text x="496.0" y="31.7" class="vlabel" text-anchor="middle">22.70</text>
+      <text x="496.0" y="178" class="dlabel" text-anchor="middle">Jul 29, 2026</text>
+      </svg>
+    </div>
     <ul class="swims">
-      <li><span class="date">Feb 7, 2026</span><span class="t">26.88</span><span class="delta slower">first recorded swim</span></li>
-      <li><span class="date">Jul 20, 2026</span><span class="t">26.78</span><span class="delta faster">0.10 faster than the swim before</span></li>
-      <li><span class="date">Jul 29, 2026</span><span class="t">22.70</span><span class="delta faster">4.08 faster than the swim before</span><span class="badge">BEST</span><span class="delta slower">medley leg</span></li>
+      <li><span class="date">Feb 7, 2026</span><span class="t">26.88</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span></li>
+      <li><span class="date">Jul 20, 2026</span><span class="t">26.78</span><span class="delta faster">0.10 faster than the swim before</span><span class="badge">PB</span></li>
+      <li><span class="date">Jul 29, 2026</span><span class="t">22.70</span><span class="delta faster">4.08 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">medley leg</span></li>
     </ul>
   </section>
 
   <section class="progress-card">
-    <h3>25 Breast</h3>
-    <p class="summary">Best 42.01 &middot; 1 dated swim</p>
+    <div class="pc-head">
+      <h3>25 Breast &middot; Y</h3>
+      <div class="pc-best"><span class="l">Best</span><span class="b">42.01</span></div>
+    </div>
+    <p class="summary">1 dated swim</p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart">
+      <line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/>
+      <text x="40" y="23.5" class="ylabel" text-anchor="end">41.01</text>
+      <line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/>
+      <text x="40" y="91.5" class="ylabel" text-anchor="end">42.01</text>
+      <line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/>
+      <text x="40" y="159.5" class="ylabel" text-anchor="end">43.01</text>
+      <circle cx="294.0" cy="88.0" r="5" class="dot"/>
+      <text x="294.0" y="77.0" class="vlabel" text-anchor="middle">42.01</text>
+      <text x="294.0" y="178" class="dlabel" text-anchor="middle">Jul 20, 2026</text>
+      </svg>
+      <p class="chart-note">Only one dated swim so far — the line will appear as more swims are added.</p>
+    </div>
     <ul class="swims">
-      <li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="delta slower">first recorded swim</span><span class="badge">BEST</span></li>
+      <li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span></li>
     </ul>
   </section>
 
   <section class="progress-card">
-    <h3>50 Free</h3>
-    <p class="summary">Best 49.33 (undated seed time) &middot; 1 dated swim</p>
+    <div class="pc-head">
+      <h3>50 Free &middot; Y</h3>
+      <div class="pc-best"><span class="l">Best</span><span class="b">49.33</span></div>
+    </div>
+    <p class="summary">Best is her undated seed time &middot; 1 dated swim &middot; best dated swim 58.00</p>
+    <div class="chart-wrap">
+      <svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart">
+      <line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/>
+      <text x="40" y="23.5" class="ylabel" text-anchor="end">57.00</text>
+      <line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/>
+      <text x="40" y="91.5" class="ylabel" text-anchor="end">58.00</text>
+      <line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/>
+      <text x="40" y="159.5" class="ylabel" text-anchor="end">59.00</text>
+      <circle cx="294.0" cy="88.0" r="5" class="dot"/>
+      <text x="294.0" y="77.0" class="vlabel" text-anchor="middle">58.00</text>
+      <text x="294.0" y="178" class="dlabel" text-anchor="middle">Dec 6, 2026</text>
+      </svg>
+      <p class="chart-note">Only one dated swim so far — the line will appear as more swims are added. The undated 49.33 seed time is not plotted.</p>
+    </div>
     <ul class="swims">
       <li><span class="date">Dec 6, 2026</span><span class="t">58.00</span><span class="delta slower">first dated swim &middot; reported as 58 seconds</span></li>
     </ul>
     <div class="undated"><strong>Undated &mdash; from the meet sheet:</strong> 49.33 seed time <span class="badge">BEST</span><br>
-    <span class="seed-note">The seed time has no date, so it is not part of the chronological sequence above and no progress is calculated from it.</span></div>
+    <span class="seed-note">The seed time has no date, so it is shown separately: it is not a point on the chart, not part of the chronological sequence above, and no progress is calculated from it.</span></div>
   </section>
 
   <h2>Full log</h2>
+  <div class="table-wrap">
   <table>
     <thead>
       <tr><th>Date</th><th>Style / Event</th><th>Timing</th></tr>
@@ -140,8 +252,10 @@
       <tr><td>&mdash; (undated)</td><td>50 Free &middot; seed time</td><td class="t">49.33</td></tr>
     </tbody>
   </table>
+  </div>
 
   <h2>Meet entries</h2>
+  <div class="table-wrap">
   <table>
     <thead>
       <tr><th>Event</th><th>Race</th><th>Seed time</th></tr>
@@ -152,9 +266,10 @@
       <tr><td>#49</td><td>50 Breast</td><td class="t">NT</td></tr>
     </tbody>
   </table>
-  <p class="sub" style="margin-top:8px">NT = no seed time on the entry sheet.</p>
+  </div>
+  <p class="sub seed-note" style="margin-top:8px">NT = no seed time on the entry sheet.</p>
 
-  <footer>Snapshot date: Dec 9, 2026 &middot; Arya Swim Times</footer>
+  <footer>Snapshot date: Dec 9, 2026 &middot; Arya Swim Times &middot; Charts show dated swims only, in date order &mdash; lower is faster.</footer>
 </main>
 </body>
 </html>
