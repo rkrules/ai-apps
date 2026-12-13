@@ -61,7 +61,7 @@
 4. Making long-division teaching aids for my daughter.
 5. Building a print-ready year-end photo collage card from raw photos, cropping around faces.
 6. Fun one-offs — jokes, a reel, counting things in photos, and playful requests taken literally.
-7. Tracking my daughter's swim times, building a page for them, and asking her coach for past timings.
+7. Tracking my daughter's swim times, building a page for them, and asking her coach for past timings — [Arya Swim Times](https://rkrules.github.io/ai-apps/arya-swim-times.html)
 8. Placing library DVD holds in small batches to work through a greatest-films list, tracking what I have watched.
 9. Archiving and analysing my chess games — downloading years of online games, spotting my weakest openings in daily play, building a study pack, and finding local clubs for rated and casual play.
 10. Organising family photo collections — consolidating yearbook, first-day and year-end card photos, building collection prints and wallpapers, printing address labels, and ordering prints for pickup.
@@ -71,7 +71,7 @@
 
 1. Building a free, ad-free class voting app with results hidden until voting closes.
 2. Saving bookmarks, shopping lists and a movie watchlist, synced to GitHub and Raindrop with an Evergreen collection and text extracts, and surfacing the right one when I need it.
-3. Researching whiskey and warehouse-store alcohol and building it into a buying guide.
+3. Researching whiskey and warehouse-store alcohol and building it into a buying guide — [Whiskey & Warehouse Alcohol Guide](https://rkrules.github.io/ai-apps/whiskey-warehouse-alcohol-guide.html)
 4. Summarising and compiling YouTube and Facebook videos.
 5. Cataloguing thousands of my reminders into categories and backing them up without deleting the originals, plus reminders for dental appointments, expiring store credit, and a car recall check.
 6. Opening links and posts I paste and answering questions about them.
