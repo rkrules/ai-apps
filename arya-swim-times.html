@@ -1,166 +1,67 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arya Swim Times</title>
-<style>
-  :root{
-    --bg:#f2f7f8; --surface:#ffffff; --surface-muted:#e9f2f4;
-    --text:#14313a; --muted:#5b737c; --border:#cfdde1;
-    --accent:#0e7c86; --accent-dark:#0a5d64; --accent-soft:#dff2f3;
-    --on-accent:#ffffff; --pb:#b8860b; --chart-grid:#d7e4e7;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0c191d; --surface:#14252a; --surface-muted:#1b3037;
-      --text:#e7f1f3; --muted:#9db4ba; --border:#2d454e;
-      --accent:#3ec6d3; --accent-dark:#8adfe8; --accent-soft:#173a40;
-      --on-accent:#04222b; --pb:#e0aa3e; --chart-grid:#2d454e;
-    }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  main{max-width:780px;margin:0 auto;padding:20px 16px 52px}
-  /* header, like the tracker */
-  .hero{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:var(--on-accent);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
-  .hero .icon{font-size:2rem;background:rgba(255,255,255,.18);border-radius:12px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none}
-  .hero h1{font-size:1.65rem;margin:0;line-height:1.15}
-  .hero p{margin:3px 0 0;opacity:.88;font-size:.95rem}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-  .chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
-  .chip strong{color:var(--text)}
-  h2{font-size:1.18rem;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
-  h2::after{content:"";flex:1;border-bottom:2px solid var(--accent);opacity:.45}
-  /* personal bests board */
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-  .card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:12px;padding:12px 14px}
-  .card .event{color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-  .card .time{font-size:1.65rem;font-weight:800;margin:2px 0;color:var(--accent-dark)}
-  .card .when{color:var(--muted);font-size:.85rem}
-  .badge{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.03em;color:var(--pb);border:1.5px solid var(--pb);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:middle}
-  .seed-note{font-size:.8rem;color:var(--muted)}
-  /* progress by style */
-  section.progress-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,50,60,.06)}
-  .pc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px}
-  .pc-head h3{margin:0;font-size:1.08rem}
-  .pc-best{text-align:right}
-  .pc-best .b{font-size:1.35rem;font-weight:800;color:var(--accent-dark)}
-  .pc-best .l{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-  section.progress-card .summary{color:var(--muted);font-size:.9rem;margin:4px 0 10px}
-  .chart-wrap{background:var(--surface-muted);border-radius:10px;padding:8px 6px 2px}
-  svg.chart{width:100%;height:auto;display:block}
-  svg.chart .grid{stroke:var(--chart-grid);stroke-width:1}
-  svg.chart .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-  svg.chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
-  svg.chart .vlabel{fill:var(--text);font-size:12.5px;font-weight:700}
-  svg.chart .dlabel{fill:var(--muted);font-size:11px}
-  svg.chart .ylabel{fill:var(--muted);font-size:10.5px}
-  ul.swims{list-style:none;margin:12px 0 0;padding:0}
-  ul.swims li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:7px 0;border-top:1px solid var(--border)}
-  ul.swims .date{min-width:118px;color:var(--muted)}
-  ul.swims .t{font-weight:700;min-width:52px}
-  .delta{font-size:.88rem}
-  .faster{color:var(--accent);font-weight:600}
-  .slower{color:var(--muted)}
-  .undated{margin-top:12px;padding:10px 12px;background:var(--surface-muted);border-radius:8px;font-size:.92rem}
-  /* tables */
-  .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto}
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);font-size:.95rem}
-  th{background:var(--surface-muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  tr:last-child td{border-bottom:none}
-  td.t{font-weight:700;white-space:nowrap}
-</style>
-</head>
-<body>
-<main>
-  <div class="hero">
-    <div class="icon">🏊</div>
-    <div>
-      <h1>Arya Swim Times</h1>
-      <p>Arya Kiran &middot; All times in yards (Y)</p>
-    </div>
-  </div>
-  <div class="chips">
-    <span class="chip"><strong>30</strong> swims</span>
-    <span class="chip"><strong>26</strong> timed</span>
-    <span class="chip"><strong>4</strong> DQ</span>
-    <span class="chip">Latest: <strong>Dec 6, 2026</strong></span>
-  </div>
-  <h2>Personal bests</h2>
-  <div class="cards">
-    <div class="card"><div class="event">25 Free &middot; Y</div><div class="time">22.09</div><div class="when">Jul 29, 2026</div></div>
-    <div class="card"><div class="event">25 Back &middot; Y</div><div class="time">23.52</div><div class="when">Jul 20, 2026</div></div>
-    <div class="card"><div class="event">25 Breast &middot; Y</div><div class="time">42.01</div><div class="when">Jul 20, 2026</div></div>
-    <div class="card"><div class="event">25 Fly &middot; Y</div><div class="time">30.18</div><div class="when">Dec 6, 2026</div></div>
-    <div class="card"><div class="event">50 Free &middot; Y</div><div class="time">49.33</div><div class="when">Jul 29, 2026</div></div>
-  </div>
-  <h2>Progress by style</h2>
-  <section class="progress-card">
-    <div class="pc-head"><h3>25 Free &middot; Y</h3><div class="pc-best"><span class="l">Best</span><span class="b">22.09</span></div></div>
-    <p class="summary">10 timed swims &middot; 8.51 faster than her first swim (30.60)</p>
-    <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart"><line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/><text x="40" y="23.5" class="ylabel" text-anchor="end">19.55</text><line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/><text x="40" y="91.5" class="ylabel" text-anchor="end">30.56</text><line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/><text x="40" y="159.5" class="ylabel" text-anchor="end">41.57</text><polyline points="70.0,88.2 120.2,95.9 170.4,140.3 220.7,73.8 270.9,67.3 321.1,48.0 371.3,39.8 421.6,56.2 471.8,44.0 522.0,35.7" class="line"/><circle cx="70.0" cy="88.2" r="5" class="dot"/><text x="70.0" y="77.2" class="vlabel" text-anchor="middle">30.60</text><circle cx="120.2" cy="95.9" r="5" class="dot"/><circle cx="170.4" cy="140.3" r="5" class="dot"/><circle cx="220.7" cy="73.8" r="5" class="dot"/><circle cx="270.9" cy="67.3" r="5" class="dot"/><circle cx="321.1" cy="48.0" r="5" class="dot"/><circle cx="371.3" cy="39.8" r="5" class="dot"/><circle cx="421.6" cy="56.2" r="5" class="dot"/><circle cx="471.8" cy="44.0" r="5" class="dot"/><circle cx="522.0" cy="35.7" r="5" class="dot"/><text x="522.0" y="24.7" class="vlabel" text-anchor="middle">22.09</text><text x="70.0" y="178" class="dlabel" text-anchor="middle">Jul 7, 2025</text><text x="522.0" y="178" class="dlabel" text-anchor="middle">Jul 29, 2026</text></svg></div>
-    <ul class="swims"><li><span class="date">Jul 7, 2025</span><span class="t">30.60</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span><span class="delta slower">Waves vs South Windsor JR 10 and under</span></li><li><span class="date">Jul 16, 2025</span><span class="t">31.84</span><span class="delta slower">1.24 slower than the swim before</span><span class="delta slower">Waves Vs Avon Jr 10-Under</span></li><li><span class="date">Jul 21, 2025</span><span class="t">39.03</span><span class="delta slower">7.19 slower than the swim before</span><span class="delta slower">Waves vs Simsbury Jr 12-under Meet</span></li><li><span class="date">Jan 9, 2026</span><span class="t">28.26</span><span class="delta faster">10.77 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">WH Waves vs Windsor</span></li><li><span class="date">Jan 17, 2026</span><span class="t">27.21</span><span class="delta faster">1.05 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">17th place</span><span class="delta slower">CCWSL Division 1 Last Chance Qualifier</span></li><li><span class="date">Feb 7, 2026</span><span class="t">24.08</span><span class="delta faster">3.13 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">21st place</span><span class="delta slower">CCWSL A-Championships</span></li><li><span class="date">Jun 29, 2026</span><span class="t">22.75</span><span class="delta faster">1.33 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">3rd place</span><span class="delta slower">WH Meet- 6.29-10andunders</span></li><li><span class="date">Jul 6, 2026</span><span class="t">25.41</span><span class="delta slower">2.66 slower than the swim before</span><span class="delta slower">SW vs Waves 10-unders 7/6</span></li><li><span class="date">Jul 20, 2026</span><span class="t">23.44</span><span class="delta faster">1.97 faster than the swim before</span><span class="delta slower">4th place</span><span class="delta slower">Simsbury vs WHW Juniors</span></li><li><span class="date">Jul 29, 2026</span><span class="t">22.09</span><span class="delta faster">1.35 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">9th place</span><span class="delta slower">2026 CCSL 10 and Under CHAMPS</span></li></ul>
-  </section>
-  <section class="progress-card">
-    <div class="pc-head"><h3>25 Back &middot; Y</h3><div class="pc-best"><span class="l">Best</span><span class="b">23.52</span></div></div>
-    <p class="summary">10 timed swims &middot; 11.35 faster than her first swim (34.87)</p>
-    <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart"><line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/><text x="40" y="23.5" class="ylabel" text-anchor="end">20.95</text><line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/><text x="40" y="91.5" class="ylabel" text-anchor="end">32.07</text><line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/><text x="40" y="159.5" class="ylabel" text-anchor="end">43.18</text><polyline points="70.0,105.1 120.2,110.1 170.4,140.3 220.7,70.4 270.9,65.8 321.1,56.2 371.3,58.5 421.6,55.6 471.8,35.7 522.0,44.8" class="line"/><circle cx="70.0" cy="105.1" r="5" class="dot"/><text x="70.0" y="94.1" class="vlabel" text-anchor="middle">34.87</text><circle cx="120.2" cy="110.1" r="5" class="dot"/><circle cx="170.4" cy="140.3" r="5" class="dot"/><circle cx="220.7" cy="70.4" r="5" class="dot"/><circle cx="270.9" cy="65.8" r="5" class="dot"/><circle cx="321.1" cy="56.2" r="5" class="dot"/><circle cx="371.3" cy="58.5" r="5" class="dot"/><circle cx="421.6" cy="55.6" r="5" class="dot"/><circle cx="471.8" cy="35.7" r="5" class="dot"/><text x="471.8" y="24.7" class="vlabel" text-anchor="middle">23.52</text><circle cx="522.0" cy="44.8" r="5" class="dot"/><text x="522.0" y="33.8" class="vlabel" text-anchor="middle">25.01</text><text x="70.0" y="178" class="dlabel" text-anchor="middle">Jul 7, 2025</text><text x="522.0" y="178" class="dlabel" text-anchor="middle">Jul 29, 2026</text></svg></div>
-    <ul class="swims"><li><span class="date">Jul 7, 2025</span><span class="t">34.87</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span><span class="delta slower">Waves vs South Windsor JR 10 and under</span></li><li><span class="date">Jul 16, 2025</span><span class="t">35.68</span><span class="delta slower">0.81 slower than the swim before</span><span class="delta slower">Waves Vs Avon Jr 10-Under</span></li><li><span class="date">Jul 21, 2025</span><span class="t">40.62</span><span class="delta slower">4.94 slower than the swim before</span><span class="delta slower">Waves vs Simsbury Jr 12-under Meet</span></li><li><span class="date">Jan 9, 2026</span><span class="t">29.19</span><span class="delta faster">11.43 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">WH Waves vs Windsor</span></li><li><span class="date">Jan 17, 2026</span><span class="t">28.44</span><span class="delta faster">0.75 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">14th place</span><span class="delta slower">CCWSL Division 1 Last Chance Qualifier</span></li><li><span class="date">Feb 7, 2026</span><span class="t">26.88</span><span class="delta faster">1.56 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">18th place</span><span class="delta slower">CCWSL A-Championships</span></li><li><span class="date">Jun 29, 2026</span><span class="t">27.25</span><span class="delta slower">0.37 slower than the swim before</span><span class="delta slower">1st place</span><span class="delta slower">WH Meet- 6.29-10andunders</span></li><li><span class="date">Jul 6, 2026</span><span class="t">26.78</span><span class="delta faster">0.47 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">SW vs Waves 10-unders 7/6</span></li><li><span class="date">Jul 20, 2026</span><span class="t">23.52</span><span class="delta faster">3.26 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">2nd place</span><span class="delta slower">Simsbury vs WHW Juniors</span></li><li><span class="date">Jul 29, 2026</span><span class="t">25.01</span><span class="delta slower">1.49 slower than the swim before</span><span class="delta slower">3rd place</span><span class="delta slower">2026 CCSL 10 and Under CHAMPS</span></li></ul>
-  </section>
-  <section class="progress-card">
-    <div class="pc-head"><h3>25 Breast &middot; Y</h3><div class="pc-best"><span class="l">Best</span><span class="b">42.01</span></div></div>
-    <p class="summary">1 timed swims</p>
-    <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart"><line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/><text x="40" y="23.5" class="ylabel" text-anchor="end">41.01</text><line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/><text x="40" y="91.5" class="ylabel" text-anchor="end">42.01</text><line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/><text x="40" y="159.5" class="ylabel" text-anchor="end">43.01</text><circle cx="294.0" cy="88.0" r="5" class="dot"/><text x="294.0" y="77.0" class="vlabel" text-anchor="middle">42.01</text><text x="294.0" y="178" class="dlabel" text-anchor="middle">Jul 20, 2026</text></svg></div>
-    <ul class="swims"><li><span class="date">Jul 21, 2025</span><span class="t">DQ</span><span class="delta slower">Waves vs Simsbury Jr 12-under Meet</span></li><li><span class="date">Jan 9, 2026</span><span class="t">DQ</span><span class="delta slower">WH Waves vs Windsor</span></li><li><span class="date">Jun 29, 2026</span><span class="t">DQ</span><span class="delta slower">WH Meet- 6.29-10andunders</span></li><li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span><span class="delta slower">Simsbury vs WHW Juniors</span></li></ul>
-  </section>
-  <section class="progress-card">
-    <div class="pc-head"><h3>25 Fly &middot; Y</h3><div class="pc-best"><span class="l">Best</span><span class="b">30.18</span></div></div>
-    <p class="summary">1 timed swims</p>
-    <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart"><line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/><text x="40" y="23.5" class="ylabel" text-anchor="end">29.18</text><line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/><text x="40" y="91.5" class="ylabel" text-anchor="end">30.18</text><line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/><text x="40" y="159.5" class="ylabel" text-anchor="end">31.18</text><circle cx="294.0" cy="88.0" r="5" class="dot"/><text x="294.0" y="77.0" class="vlabel" text-anchor="middle">30.18</text><text x="294.0" y="178" class="dlabel" text-anchor="middle">Dec 6, 2026</text></svg></div>
-    <ul class="swims"><li><span class="date">Dec 6, 2026</span><span class="t">30.18</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span><span class="delta slower">7th place</span><span class="delta slower">West Hartford Waves vs Glastonbury</span></li></ul>
-  </section>
-  <section class="progress-card">
-    <div class="pc-head"><h3>50 Free &middot; Y</h3><div class="pc-best"><span class="l">Best</span><span class="b">49.33</span></div></div>
-    <p class="summary">4 timed swims &middot; 13.55 faster than her first swim (1:02.88)</p>
-    <div class="chart-wrap"><svg class="chart" viewBox="0 0 560 190" role="img" aria-label="Progress chart"><line x1="46" y1="20.0" x2="542" y2="20.0" class="grid"/><text x="40" y="23.5" class="ylabel" text-anchor="end">47.30</text><line x1="46" y1="88.0" x2="542" y2="88.0" class="grid"/><text x="40" y="91.5" class="ylabel" text-anchor="end">56.11</text><line x1="46" y1="156.0" x2="542" y2="156.0" class="grid"/><text x="40" y="159.5" class="ylabel" text-anchor="end">1:04.91</text><polyline points="70.0,140.3 220.7,70.4 371.3,35.7 522.0,90.3" class="line"/><circle cx="70.0" cy="140.3" r="5" class="dot"/><text x="70.0" y="129.3" class="vlabel" text-anchor="middle">1:02.88</text><circle cx="220.7" cy="70.4" r="5" class="dot"/><circle cx="371.3" cy="35.7" r="5" class="dot"/><text x="371.3" y="24.7" class="vlabel" text-anchor="middle">49.33</text><circle cx="522.0" cy="90.3" r="5" class="dot"/><text x="522.0" y="79.3" class="vlabel" text-anchor="middle">56.40</text><text x="70.0" y="178" class="dlabel" text-anchor="middle">Jan 17, 2026</text><text x="522.0" y="178" class="dlabel" text-anchor="middle">Dec 6, 2026</text></svg></div>
-    <ul class="swims"><li><span class="date">Jan 17, 2026</span><span class="t">1:02.88</span><span class="delta slower">first recorded swim</span><span class="badge">PB</span><span class="delta slower">15th place</span><span class="delta slower">CCWSL Division 1 Last Chance Qualifier</span></li><li><span class="date">Jul 6, 2026</span><span class="t">53.82</span><span class="delta faster">9.06 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">SW vs Waves 10-unders 7/6</span></li><li><span class="date">Jul 29, 2026</span><span class="t">49.33</span><span class="delta faster">4.49 faster than the swim before</span><span class="badge">PB</span><span class="delta slower">11th place</span><span class="delta slower">2026 CCSL 10 and Under CHAMPS</span></li><li><span class="date">Dec 6, 2026</span><span class="t">56.40</span><span class="delta slower">7.07 slower than the swim before</span><span class="delta slower">West Hartford Waves vs Glastonbury</span></li></ul>
-  </section>
-  <h2>Full log</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Date</th><th>Style / Event</th><th>Timing</th><th>Meet</th></tr></thead><tbody>
-      <tr><td>Dec 6, 2026</td><td>50 Free</td><td class="t">56.40</td><td>West Hartford Waves vs Glastonbury</td></tr>
-      <tr><td>Dec 6, 2026</td><td>25 Fly</td><td class="t">30.18</td><td>West Hartford Waves vs Glastonbury</td></tr>
-      <tr><td>Dec 6, 2026</td><td>50 Breast</td><td class="t">DQ</td><td>West Hartford Waves vs Glastonbury</td></tr>
-      <tr><td>Jul 29, 2026</td><td>25 Free</td><td class="t">22.09</td><td>2026 CCSL 10 and Under CHAMPS</td></tr>
-      <tr><td>Jul 29, 2026</td><td>50 Free</td><td class="t">49.33</td><td>2026 CCSL 10 and Under CHAMPS</td></tr>
-      <tr><td>Jul 29, 2026</td><td>25 Back</td><td class="t">25.01</td><td>2026 CCSL 10 and Under CHAMPS</td></tr>
-      <tr><td>Jul 20, 2026</td><td>25 Free</td><td class="t">23.44</td><td>Simsbury vs WHW Juniors</td></tr>
-      <tr><td>Jul 20, 2026</td><td>25 Back</td><td class="t">23.52</td><td>Simsbury vs WHW Juniors</td></tr>
-      <tr><td>Jul 20, 2026</td><td>25 Breast</td><td class="t">42.01</td><td>Simsbury vs WHW Juniors</td></tr>
-      <tr><td>Jul 6, 2026</td><td>25 Free</td><td class="t">25.41</td><td>SW vs Waves 10-unders 7/6</td></tr>
-      <tr><td>Jul 6, 2026</td><td>50 Free</td><td class="t">53.82</td><td>SW vs Waves 10-unders 7/6</td></tr>
-      <tr><td>Jul 6, 2026</td><td>25 Back</td><td class="t">26.78</td><td>SW vs Waves 10-unders 7/6</td></tr>
-      <tr><td>Jun 29, 2026</td><td>25 Free</td><td class="t">22.75</td><td>WH Meet- 6.29-10andunders</td></tr>
-      <tr><td>Jun 29, 2026</td><td>25 Back</td><td class="t">27.25</td><td>WH Meet- 6.29-10andunders</td></tr>
-      <tr><td>Jun 29, 2026</td><td>25 Breast</td><td class="t">DQ</td><td>WH Meet- 6.29-10andunders</td></tr>
-      <tr><td>Feb 7, 2026</td><td>25 Free</td><td class="t">24.08</td><td>CCWSL A-Championships</td></tr>
-      <tr><td>Feb 7, 2026</td><td>25 Back</td><td class="t">26.88</td><td>CCWSL A-Championships</td></tr>
-      <tr><td>Jan 17, 2026</td><td>25 Free</td><td class="t">27.21</td><td>CCWSL Division 1 Last Chance Qualifier</td></tr>
-      <tr><td>Jan 17, 2026</td><td>50 Free</td><td class="t">1:02.88</td><td>CCWSL Division 1 Last Chance Qualifier</td></tr>
-      <tr><td>Jan 17, 2026</td><td>25 Back</td><td class="t">28.44</td><td>CCWSL Division 1 Last Chance Qualifier</td></tr>
-      <tr><td>Jan 9, 2026</td><td>25 Free</td><td class="t">28.26</td><td>WH Waves vs Windsor</td></tr>
-      <tr><td>Jan 9, 2026</td><td>25 Back</td><td class="t">29.19</td><td>WH Waves vs Windsor</td></tr>
-      <tr><td>Jan 9, 2026</td><td>25 Breast</td><td class="t">DQ</td><td>WH Waves vs Windsor</td></tr>
-      <tr><td>Jul 21, 2025</td><td>25 Free</td><td class="t">39.03</td><td>Waves vs Simsbury Jr 12-under Meet</td></tr>
-      <tr><td>Jul 21, 2025</td><td>25 Back</td><td class="t">40.62</td><td>Waves vs Simsbury Jr 12-under Meet</td></tr>
-      <tr><td>Jul 21, 2025</td><td>25 Breast</td><td class="t">DQ</td><td>Waves vs Simsbury Jr 12-under Meet</td></tr>
-      <tr><td>Jul 16, 2025</td><td>25 Free</td><td class="t">31.84</td><td>Waves Vs Avon Jr 10-Under</td></tr>
-      <tr><td>Jul 16, 2025</td><td>25 Back</td><td class="t">35.68</td><td>Waves Vs Avon Jr 10-Under</td></tr>
-      <tr><td>Jul 7, 2025</td><td>25 Free</td><td class="t">30.60</td><td>Waves vs South Windsor JR 10 and under</td></tr>
-      <tr><td>Jul 7, 2025</td><td>25 Back</td><td class="t">34.87</td><td>Waves vs South Windsor JR 10 and under</td></tr>
-    </tbody></table></div>
-</main>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Swim Times</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#eef4f7;--surface:#fff;--border:#cfdde6;--text:#0b2a4a;--dim:#5b7186;--accent:#0e7d99;--best:#e4572e}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1a26;--surface:#122a3a;--border:#24455c;--text:#e6f0f6;--dim:#9db4c4;--accent:#3ec6d3;--best:#ff7a4d}}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:768px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.25rem;margin:32px 0 12px}
+.sub{color:var(--dim);margin:0}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.pill{display:inline-block;background:var(--best);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:8px}
+.event{font-weight:700}.big{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.when,.dim{color:var(--dim);font-size:.9rem}
+.pc-head{display:flex;justify-content:space-between;align-items:baseline}
+ul{list-style:none;margin:12px 0 0;padding:0}li{display:flex;flex-wrap:wrap;gap:4px 10px;padding:7px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+.date{min-width:112px;color:var(--dim)}.t{font-weight:700;min-width:56px}.faster{color:var(--accent);font-weight:600}
+svg.chart{width:100%;height:176px;display:block;margin-top:8px}
+svg .gridline{stroke:var(--border);stroke-dasharray:3 3}svg .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+svg .dot{fill:var(--accent)}svg text{fill:var(--dim);font-size:11px}
+.log li{justify-content:space-between}.log .left{min-width:0}
+</style></head>
+<body><main><h1>Arya Swim Times</h1><p class="sub">Arya Kiran &middot; All times in yards (Y)</p>
+<h2>Arya's best times</h2><div class="grid">
+<div class="card"><div class="event">25 Back Y<span class="pill">BEST</span></div><div class="big">23.52</div><div class="when">Jul 20, 2026 &middot; Simsbury vs WHW Juniors</div></div>
+<div class="card"><div class="event">25 Breast Y<span class="pill">BEST</span></div><div class="big">42.01</div><div class="when">Jul 20, 2026 &middot; Simsbury vs WHW Juniors</div></div>
+<div class="card"><div class="event">25 Fly Y<span class="pill">BEST</span></div><div class="big">30.18</div><div class="when">Dec 6, 2026 &middot; West Hartford Waves vs Glastonbury</div></div>
+<div class="card"><div class="event">25 Free Y<span class="pill">BEST</span></div><div class="big">22.09</div><div class="when">Jul 29, 2026 &middot; 2026 CCSL 10 and Under CHAMPS</div></div>
+<div class="card"><div class="event">50 Free Y<span class="pill">BEST</span></div><div class="big">49.33</div><div class="when">Jul 29, 2026 &middot; 2026 CCSL 10 and Under CHAMPS</div></div>
+</div><h2>Progress by style</h2><div class="grid">
+<section class="card"><div class="pc-head"><span class="event">25 Back Y</span><span>Best <strong>23.52</strong></span></div><div class="dim">10 dated swims &middot; 11.35 faster than her first swim</div><svg class="chart" viewBox="0 0 560 176" role="img"><line x1="52" y1="12.0" x2="544" y2="12.0" class="gridline"/><text x="46" y="15.0" text-anchor="end">20.10</text><line x1="52" y1="46.0" x2="544" y2="46.0" class="gridline"/><text x="46" y="49.0" text-anchor="end">26.10</text><line x1="52" y1="80.0" x2="544" y2="80.0" class="gridline"/><text x="46" y="83.0" text-anchor="end">32.10</text><line x1="52" y1="114.0" x2="544" y2="114.0" class="gridline"/><text x="46" y="117.0" text-anchor="end">38.10</text><line x1="52" y1="148.0" x2="544" y2="148.0" class="gridline"/><text x="46" y="151.0" text-anchor="end">44.10</text><path d="M52.0,95.7 C61.1,96.5 88.4,94.9 106.7,100.3 C124.9,105.7 143.1,134.4 161.3,128.3 C179.6,122.2 197.8,75.0 216.0,63.5 C234.2,52.0 252.4,61.4 270.7,59.3 C288.9,57.1 307.1,51.5 325.3,50.4 C343.6,49.3 361.8,52.6 380.0,52.5 C398.2,52.4 416.4,53.4 434.7,49.9 C452.9,46.3 471.1,33.1 489.3,31.4 C507.6,29.7 534.9,38.4 544.0,39.8" class="line"/><circle cx="52.0" cy="95.7" r="3.5" class="dot"><title>Jul 7, 2025 — 34.87</title></circle><circle cx="106.7" cy="100.3" r="3.5" class="dot"><title>Jul 16, 2025 — 35.68</title></circle><circle cx="161.3" cy="128.3" r="3.5" class="dot"><title>Jul 21, 2025 — 40.62</title></circle><circle cx="216.0" cy="63.5" r="3.5" class="dot"><title>Jan 9, 2026 — 29.19</title></circle><circle cx="270.7" cy="59.3" r="3.5" class="dot"><title>Jan 17, 2026 — 28.44</title></circle><circle cx="325.3" cy="50.4" r="3.5" class="dot"><title>Feb 7, 2026 — 26.88</title></circle><circle cx="380.0" cy="52.5" r="3.5" class="dot"><title>Jun 29, 2026 — 27.25</title></circle><circle cx="434.7" cy="49.9" r="3.5" class="dot"><title>Jul 6, 2026 — 26.78</title></circle><circle cx="489.3" cy="31.4" r="3.5" class="dot"><title>Jul 20, 2026 — 23.52</title></circle><circle cx="544.0" cy="39.8" r="3.5" class="dot"><title>Jul 29, 2026 — 25.01</title></circle><text x="52.0" y="170" text-anchor="start">Jul 7</text><text x="161.3" y="170" text-anchor="middle">Jul 21</text><text x="270.7" y="170" text-anchor="middle">Jan 17</text><text x="380.0" y="170" text-anchor="middle">Jun 29</text><text x="489.3" y="170" text-anchor="middle">Jul 20</text><text x="544.0" y="170" text-anchor="end">Jul 29</text></svg><ul><li><span class="date">Jul 7, 2025</span><span class="t">34.87</span><span class="pill">PB</span></li><li><span class="date">Jul 16, 2025</span><span class="t">35.68</span><span class="dim">0.81 slower</span></li><li><span class="date">Jul 21, 2025</span><span class="t">40.62</span><span class="dim">4.94 slower</span></li><li><span class="date">Jan 9, 2026</span><span class="t">29.19</span><span class="pill">PB</span><span class="faster">11.43 faster</span></li><li><span class="date">Jan 17, 2026</span><span class="t">28.44</span><span class="pill">PB</span><span class="faster">0.75 faster</span></li><li><span class="date">Feb 7, 2026</span><span class="t">26.88</span><span class="pill">PB</span><span class="faster">1.56 faster</span></li><li><span class="date">Jun 29, 2026</span><span class="t">27.25</span><span class="dim">0.37 slower</span></li><li><span class="date">Jul 6, 2026</span><span class="t">26.78</span><span class="pill">PB</span><span class="faster">0.47 faster</span></li><li><span class="date">Jul 20, 2026</span><span class="t">23.52</span><span class="pill">PB</span><span class="faster">3.26 faster</span></li><li><span class="date">Jul 29, 2026</span><span class="t">25.01</span><span class="dim">1.49 slower</span></li></ul></section>
+<section class="card"><div class="pc-head"><span class="event">25 Breast Y</span><span>Best <strong>42.01</strong></span></div><div class="dim">1 dated swims</div><ul><li><span class="date">Jul 20, 2026</span><span class="t">42.01</span><span class="pill">PB</span></li></ul></section>
+<section class="card"><div class="pc-head"><span class="event">25 Fly Y</span><span>Best <strong>30.18</strong></span></div><div class="dim">1 dated swims</div><ul><li><span class="date">Dec 6, 2026</span><span class="t">30.18</span><span class="pill">PB</span></li></ul></section>
+<section class="card"><div class="pc-head"><span class="event">25 Free Y</span><span>Best <strong>22.09</strong></span></div><div class="dim">10 dated swims &middot; 8.51 faster than her first swim</div><svg class="chart" viewBox="0 0 560 176" role="img"><line x1="52" y1="12.0" x2="544" y2="12.0" class="gridline"/><text x="46" y="15.0" text-anchor="end">18.70</text><line x1="52" y1="46.0" x2="544" y2="46.0" class="gridline"/><text x="46" y="49.0" text-anchor="end">24.65</text><line x1="52" y1="80.0" x2="544" y2="80.0" class="gridline"/><text x="46" y="83.0" text-anchor="end">30.60</text><line x1="52" y1="114.0" x2="544" y2="114.0" class="gridline"/><text x="46" y="117.0" text-anchor="end">36.55</text><line x1="52" y1="148.0" x2="544" y2="148.0" class="gridline"/><text x="46" y="151.0" text-anchor="end">42.50</text><path d="M52.0,80.0 C61.1,81.2 88.4,79.1 106.7,87.1 C124.9,95.1 143.1,131.6 161.3,128.2 C179.6,124.8 197.8,77.9 216.0,66.6 C234.2,55.4 252.4,64.6 270.7,60.6 C288.9,56.6 307.1,47.0 325.3,42.7 C343.6,38.5 361.8,33.9 380.0,35.1 C398.2,36.4 416.4,49.7 434.7,50.3 C452.9,51.0 471.1,42.2 489.3,39.1 C507.6,35.9 534.9,32.7 544.0,31.4" class="line"/><circle cx="52.0" cy="80.0" r="3.5" class="dot"><title>Jul 7, 2025 — 30.60</title></circle><circle cx="106.7" cy="87.1" r="3.5" class="dot"><title>Jul 16, 2025 — 31.84</title></circle><circle cx="161.3" cy="128.2" r="3.5" class="dot"><title>Jul 21, 2025 — 39.03</title></circle><circle cx="216.0" cy="66.6" r="3.5" class="dot"><title>Jan 9, 2026 — 28.26</title></circle><circle cx="270.7" cy="60.6" r="3.5" class="dot"><title>Jan 17, 2026 — 27.21</title></circle><circle cx="325.3" cy="42.7" r="3.5" class="dot"><title>Feb 7, 2026 — 24.08</title></circle><circle cx="380.0" cy="35.1" r="3.5" class="dot"><title>Jun 29, 2026 — 22.75</title></circle><circle cx="434.7" cy="50.3" r="3.5" class="dot"><title>Jul 6, 2026 — 25.41</title></circle><circle cx="489.3" cy="39.1" r="3.5" class="dot"><title>Jul 20, 2026 — 23.44</title></circle><circle cx="544.0" cy="31.4" r="3.5" class="dot"><title>Jul 29, 2026 — 22.09</title></circle><text x="52.0" y="170" text-anchor="start">Jul 7</text><text x="161.3" y="170" text-anchor="middle">Jul 21</text><text x="270.7" y="170" text-anchor="middle">Jan 17</text><text x="380.0" y="170" text-anchor="middle">Jun 29</text><text x="489.3" y="170" text-anchor="middle">Jul 20</text><text x="544.0" y="170" text-anchor="end">Jul 29</text></svg><ul><li><span class="date">Jul 7, 2025</span><span class="t">30.60</span><span class="pill">PB</span></li><li><span class="date">Jul 16, 2025</span><span class="t">31.84</span><span class="dim">1.24 slower</span></li><li><span class="date">Jul 21, 2025</span><span class="t">39.03</span><span class="dim">7.19 slower</span></li><li><span class="date">Jan 9, 2026</span><span class="t">28.26</span><span class="pill">PB</span><span class="faster">10.77 faster</span></li><li><span class="date">Jan 17, 2026</span><span class="t">27.21</span><span class="pill">PB</span><span class="faster">1.05 faster</span></li><li><span class="date">Feb 7, 2026</span><span class="t">24.08</span><span class="pill">PB</span><span class="faster">3.13 faster</span></li><li><span class="date">Jun 29, 2026</span><span class="t">22.75</span><span class="pill">PB</span><span class="faster">1.33 faster</span></li><li><span class="date">Jul 6, 2026</span><span class="t">25.41</span><span class="dim">2.66 slower</span></li><li><span class="date">Jul 20, 2026</span><span class="t">23.44</span><span class="faster">1.97 faster</span></li><li><span class="date">Jul 29, 2026</span><span class="t">22.09</span><span class="pill">PB</span><span class="faster">1.35 faster</span></li></ul></section>
+<section class="card"><div class="pc-head"><span class="event">50 Free Y</span><span>Best <strong>49.33</strong></span></div><div class="dim">4 dated swims &middot; 13.55 faster than her first swim</div><svg class="chart" viewBox="0 0 560 176" role="img"><line x1="52" y1="12.0" x2="544" y2="12.0" class="gridline"/><text x="46" y="15.0" text-anchor="end">46.60</text><line x1="52" y1="46.0" x2="544" y2="46.0" class="gridline"/><text x="46" y="49.0" text-anchor="end">51.35</text><line x1="52" y1="80.0" x2="544" y2="80.0" class="gridline"/><text x="46" y="83.0" text-anchor="end">56.10</text><line x1="52" y1="114.0" x2="544" y2="114.0" class="gridline"/><text x="46" y="117.0" text-anchor="end">1:00.85</text><line x1="52" y1="148.0" x2="544" y2="148.0" class="gridline"/><text x="46" y="151.0" text-anchor="end">1:05.60</text><path d="M52.0,128.5 C79.3,117.7 161.3,79.8 216.0,63.7 C270.7,47.5 325.3,28.5 380.0,31.5 C434.7,34.6 516.7,73.7 544.0,82.1" class="line"/><circle cx="52.0" cy="128.5" r="3.5" class="dot"><title>Jan 17, 2026 — 1:02.88</title></circle><circle cx="216.0" cy="63.7" r="3.5" class="dot"><title>Jul 6, 2026 — 53.82</title></circle><circle cx="380.0" cy="31.5" r="3.5" class="dot"><title>Jul 29, 2026 — 49.33</title></circle><circle cx="544.0" cy="82.1" r="3.5" class="dot"><title>Dec 6, 2026 — 56.40</title></circle><text x="52.0" y="170" text-anchor="start">Jan 17</text><text x="216.0" y="170" text-anchor="middle">Jul 6</text><text x="380.0" y="170" text-anchor="middle">Jul 29</text><text x="544.0" y="170" text-anchor="end">Dec 6</text></svg><ul><li><span class="date">Jan 17, 2026</span><span class="t">1:02.88</span><span class="pill">PB</span></li><li><span class="date">Jul 6, 2026</span><span class="t">53.82</span><span class="pill">PB</span><span class="faster">9.06 faster</span></li><li><span class="date">Jul 29, 2026</span><span class="t">49.33</span><span class="pill">PB</span><span class="faster">4.49 faster</span></li><li><span class="date">Dec 6, 2026</span><span class="t">56.40</span><span class="dim">7.07 slower</span></li></ul></section>
+</div><h2>Time log</h2><div class="card"><ul class="log" style="margin:0">
+<li><span class="left"><strong>50 Free</strong> Y<br><span class="dim">Dec 6, 2026 &middot; West Hartford Waves vs Glastonbury</span><br><span class="dim">7.07 off her best</span></span><span class="t">56.40</span></li>
+<li><span class="left"><strong>25 Fly</strong> Y<span class="pill">PB</span><br><span class="dim">Dec 6, 2026 &middot; West Hartford Waves vs Glastonbury &middot; 7th place</span></span><span class="t">30.18</span></li>
+<li><span class="left"><strong>50 Breast</strong> Y<br><span class="dim">Dec 6, 2026 &middot; West Hartford Waves vs Glastonbury</span></span><span class="t">DQ</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 29, 2026 &middot; 2026 CCSL 10 and Under CHAMPS &middot; 9th place</span><br><span class="faster">0.66 faster than her previous best</span></span><span class="t">22.09</span></li>
+<li><span class="left"><strong>50 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 29, 2026 &middot; 2026 CCSL 10 and Under CHAMPS &middot; 11th place</span><br><span class="faster">4.49 faster than her previous best</span></span><span class="t">49.33</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<br><span class="dim">Jul 29, 2026 &middot; 2026 CCSL 10 and Under CHAMPS &middot; 3rd place</span><br><span class="dim">1.49 off her best</span></span><span class="t">25.01</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<br><span class="dim">Jul 20, 2026 &middot; Simsbury vs WHW Juniors &middot; 4th place</span><br><span class="dim">0.69 off her best</span></span><span class="t">23.44</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 20, 2026 &middot; Simsbury vs WHW Juniors &middot; 2nd place</span><br><span class="faster">3.26 faster than her previous best</span></span><span class="t">23.52</span></li>
+<li><span class="left"><strong>25 Breast</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 20, 2026 &middot; Simsbury vs WHW Juniors</span></span><span class="t">42.01</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<br><span class="dim">Jul 6, 2026 &middot; SW vs Waves 10-unders 7/6</span><br><span class="dim">2.66 off her best</span></span><span class="t">25.41</span></li>
+<li><span class="left"><strong>50 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 6, 2026 &middot; SW vs Waves 10-unders 7/6</span><br><span class="faster">9.06 faster than her previous best</span></span><span class="t">53.82</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 6, 2026 &middot; SW vs Waves 10-unders 7/6</span><br><span class="faster">0.10 faster than her previous best</span></span><span class="t">26.78</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jun 29, 2026 &middot; WH Meet- 6.29-10andunders &middot; 3rd place</span><br><span class="faster">1.33 faster than her previous best</span></span><span class="t">22.75</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<br><span class="dim">Jun 29, 2026 &middot; WH Meet- 6.29-10andunders &middot; 1st place</span><br><span class="dim">0.37 off her best</span></span><span class="t">27.25</span></li>
+<li><span class="left"><strong>25 Breast</strong> Y<br><span class="dim">Jun 29, 2026 &middot; WH Meet- 6.29-10andunders</span></span><span class="t">DQ</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Feb 7, 2026 &middot; CCWSL A-Championships &middot; 21st place</span><br><span class="faster">3.13 faster than her previous best</span></span><span class="t">24.08</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Feb 7, 2026 &middot; CCWSL A-Championships &middot; 18th place</span><br><span class="faster">1.56 faster than her previous best</span></span><span class="t">26.88</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jan 17, 2026 &middot; CCWSL Division 1 Last Chance Qualifier &middot; 17th place</span><br><span class="faster">1.05 faster than her previous best</span></span><span class="t">27.21</span></li>
+<li><span class="left"><strong>50 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jan 17, 2026 &middot; CCWSL Division 1 Last Chance Qualifier &middot; 15th place</span></span><span class="t">1:02.88</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Jan 17, 2026 &middot; CCWSL Division 1 Last Chance Qualifier &middot; 14th place</span><br><span class="faster">0.75 faster than her previous best</span></span><span class="t">28.44</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jan 9, 2026 &middot; WH Waves vs Windsor</span><br><span class="faster">2.34 faster than her previous best</span></span><span class="t">28.26</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Jan 9, 2026 &middot; WH Waves vs Windsor</span><br><span class="faster">5.68 faster than her previous best</span></span><span class="t">29.19</span></li>
+<li><span class="left"><strong>25 Breast</strong> Y<br><span class="dim">Jan 9, 2026 &middot; WH Waves vs Windsor</span></span><span class="t">DQ</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<br><span class="dim">Jul 21, 2025 &middot; Waves vs Simsbury Jr 12-under Meet</span><br><span class="dim">8.43 off her best</span></span><span class="t">39.03</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<br><span class="dim">Jul 21, 2025 &middot; Waves vs Simsbury Jr 12-under Meet</span><br><span class="dim">5.75 off her best</span></span><span class="t">40.62</span></li>
+<li><span class="left"><strong>25 Breast</strong> Y<br><span class="dim">Jul 21, 2025 &middot; Waves vs Simsbury Jr 12-under Meet</span></span><span class="t">DQ</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<br><span class="dim">Jul 16, 2025 &middot; Waves Vs Avon Jr 10-Under</span><br><span class="dim">1.24 off her best</span></span><span class="t">31.84</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<br><span class="dim">Jul 16, 2025 &middot; Waves Vs Avon Jr 10-Under</span><br><span class="dim">0.81 off her best</span></span><span class="t">35.68</span></li>
+<li><span class="left"><strong>25 Free</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 7, 2025 &middot; Waves vs South Windsor JR 10 and under</span></span><span class="t">30.60</span></li>
+<li><span class="left"><strong>25 Back</strong> Y<span class="pill">PB</span><br><span class="dim">Jul 7, 2025 &middot; Waves vs South Windsor JR 10 and under</span></span><span class="t">34.87</span></li>
+</ul></div></main></body></html>
