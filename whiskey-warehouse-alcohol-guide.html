@@ -86,6 +86,8 @@
   @media(max-width:640px){.wish{grid-template-columns:1fr}}
   .wish .card{text-align:left}
   .wish .big{font-family:var(--serif);font-size:24px;margin:4px 0}
+  .like-card h4{font-family:var(--serif);font-size:22px;margin:0}
+  .like-card p{margin-top:4px}
   .links a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);text-decoration:none;font-weight:600}
   .links a span{color:var(--muted);font-weight:400;font-size:13.5px;text-align:right}
   footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
@@ -108,7 +110,7 @@
 </header>
 
 <nav class="toc" aria-label="Sections">
-  <a href="#types">Whiskey types</a><a href="#sams">Sam's Club</a><a href="#costco">Costco</a><a href="#bestvalue">Best value picks</a><a href="#sellers">Best-sellers</a><a href="#malt">Single malt vs blended</a><a href="#shelf">Top shelf vs call</a><a href="#wishlist">Wishlist</a><a href="#pricenotes">Price notes</a><a href="#more">Japanese, wine &amp; bar tips</a><a href="#links">All links</a>
+  <a href="#types">Whiskey types</a><a href="#sams">Sam's Club</a><a href="#costco">Costco</a><a href="#bestvalue">Best value picks</a><a href="#sellers">Best-sellers</a><a href="#malt">Single malt vs blended</a><a href="#shelf">Top shelf vs call</a><a href="#wishlist">Wishlist</a><a href="#p-likes">P likes</a><a href="#more">Japanese, wine &amp; bar tips</a><a href="#links">All links</a>
 </nav>
 
 <section id="types">
@@ -249,6 +251,14 @@
     <div class="card"><span class="tag mixed">Wishlist</span><div class="big">Johnnie Walker Blue</div><p>The blended benchmark on your list.</p></div>
     <div class="card"><span class="tag mixed">Wishlist</span><div class="big">The Macallan</div><p>Single malt icon on your list.</p></div>
   </div>
+  <h3>Sam's Club wishlist — good buys</h3>
+  <p class="sub">Prices noted Dec 1, 2025 · Sam's Club (as recalled)</p>
+  <div class="card"><ul class="clean">
+    <li><span>Macallan Double Cask 12 Year</span><span class="price">$64</span></li>
+    <li><span>Woodford Reserve Double Oaked</span><span class="price">$46</span></li>
+    <li><span>1792 Full Proof</span><span class="price">$50</span></li>
+    <li><span>Booker's</span><span class="price">$66</span></li>
+  </ul></div>
   <h3>All 15 from the Daily Meal “best whiskeys to drink straight” list</h3>
   <p class="sub">The full list, in the article's order — every pick is under 100 proof, chosen for smoothness neat. Prices are the article's retail figures per 750ml.</p>
   <div class="card"><ul class="clean">
@@ -271,14 +281,13 @@
   <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Your original notes had five of these (Yamazaki, Redbreast, Jameson, West Cork, Bulleit) — the other ten are Buffalo Trace, Michter's 10-Year Rye, Hakushu 12, Laphroaig Quarter Cask, Balcones Baby Blue, Balvenie Caribbean Cask, Westland, Virginia Distillery Port Cask, Crown Royal, and Johnnie Walker Blue. The r/whiskey thread “Top 5 whiskies you think everyone should always have” is saved in the links below.</p></div>
 </section>
 
-<section id="pricenotes">
-  <h2>Prices you noted — Dec 1, 2025</h2>
-  <div class="card"><ul class="clean">
-    <li><span>Macallan Double Cask 12 Year</span><span class="price">$64</span></li>
-    <li><span>Woodford Reserve Double Oaked</span><span class="price">$46</span></li>
-    <li><span>1792 Full Proof</span><span class="price">$50</span></li>
-    <li><span>Booker's</span><span class="price">$66</span></li>
-  </ul></div>
+<section id="p-likes">
+  <h2>P likes</h2>
+  <div class="grid">
+    <div class="card like-card"><h4>Yellowstone</h4></div>
+    <div class="card like-card"><h4>Irish</h4><p>From Sam's</p></div>
+    <div class="card like-card"><h4>Mezcal</h4></div>
+  </div>
 </section>
 
 <section id="more">
