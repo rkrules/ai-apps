@@ -105,4 +105,4 @@
 9. Building a books-to-read list from my bookmarks and reminders wish lists, deduplicated into one checklist. · Dec 13, 2026
 10. Building my own apps with Lovable in phased daily chunks — a running-challenge phone app, a portfolio viewer backed by a Cloudflare Worker, and planning a meeting-recording app to replace a paid notes tool. · Dec 20, 2026
 11. Numbering and indexing my side chats and scheduled tasks — a searchable Thread Index kept in two copies and refreshed weekly — [Thread Index](https://github.com/rkrules/ai-apps-private/blob/main/thread-index.html) (private) · Dec 20, 2026
-12. Rebuilding chart and list images I drop in as clean, searchable pages — [Better Visuals](https://rkrules.github.io/ai-apps/better-visuals.html) · Dec 20, 2026
+12. Rebuilding chart and list images I drop in as clean, searchable pages · Dec 20, 2026
