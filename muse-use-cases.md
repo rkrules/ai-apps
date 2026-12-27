@@ -4,25 +4,26 @@
 
 ## Overview
 
-56 use cases · 9 categories · updated Dec 20, 2026
+64 use cases · 9 categories · updated Dec 27, 2026
 
 | Date | Use cases | Change |
 |---|---:|---:|
 | Dec 6, 2026 | 41 |  |
 | Dec 13, 2026 | 50 | +9 |
 | Dec 20, 2026 | 56 | +6 |
+| Dec 27, 2026 | 64 | +8 |
 
 | Category | Use cases |
 |---|---:|
 | Job Search & Career | 7 |
 | Email & Inbox | 2 |
-| Money, Bills & Statements | 6 |
+| Money, Bills & Statements | 7 |
 | Health & Coverage | 4 |
 | Home, Property & Civic | 4 |
-| Shopping, Tech & Selling | 7 |
+| Shopping, Tech & Selling | 8 |
 | Travel | 2 |
-| Family, Learning & Fun | 12 |
-| Apps, Tools & Everyday Help | 12 |
+| Family, Learning & Fun | 15 |
+| Apps, Tools & Everyday Help | 15 |
 
 ## Job Search & Career
 
@@ -47,10 +48,11 @@
 4. Shopping for a cheaper electricity supplier, enrolling in the new plan, and a reminder to re-shop before the term ends. · Dec 6, 2026
 5. Analysing my shared phone bill to work out my share and backpay. · Dec 6, 2026
 6. Recovering a missing gift card and filing a product-recall refund claim — escalating with the retailer and the travel company, forwarding proof of purchase, and watching for replies. · Dec 13, 2026
+7. Evaluating whether to transfer college savings between beneficiaries — checking the rules for moving an unused account into my daughter's. · Dec 27, 2026
 
 ## Health & Coverage
 
-1. Organising HSA receipts — filing everything into Dropbox by year, reconciling providers, and keeping two totals to choose between when I claim. · Dec 6, 2026
+1. Organising HSA receipts — filing everything into Dropbox by year, reconciling providers, querying a therapy bill against payments I had already made so I do not pay twice, and keeping two totals to choose between when I claim. · Dec 6, 2026
 2. Building editable health plan comparisons, with scenarios and a break-even view, to share with a friend — [PPO+ vs HDHP Plan Comparison](https://rkrules.github.io/ai-apps/ppo-vs-hdhp-plan-comparison.html), [PPO+ vs HDHP Space](https://muse.ai/s/ppo-vs-hdhp-plan-comparison-xko6t9xq9xjqxixq/2xfdPge2G7Q4Qb1zkumEQ_fyuTWnz76t3DN5rIaZcjA), [Open Access vs Cigna](https://github.com/rkrules/ai-apps-private/blob/main/open-access-vs-cigna.html) (private) · Dec 6, 2026
 3. Evaluating a health-testing membership against an offer on my card, checking whether a discount code would lose the credit. · Dec 6, 2026
 4. Researching disc-bulge recovery, compiling video protocols, logging pain, therapy and medicines, and tracking physical therapy and doctor appointments — [Back Care Dates](https://github.com/rkrules/ai-apps-private/blob/main/back-care-dates.html) (private), [Medication Reference](https://github.com/rkrules/ai-apps-private/blob/main/medication-reference.html) (private) · Dec 6, 2026
@@ -71,6 +73,7 @@
 5. Listing a bike for sale on Facebook Marketplace. · Dec 6, 2026
 6. Watching for things I want to buy, tracking a package, and reminders to return items. · Dec 6, 2026
 7. Spending down expiring card credits before they lapse — checking card offers first, building the cart, and keeping a shared family shopping page my wife can pick from — [Shopping Page](https://muse.ai/s/shopping-page-xmxo6xcxtxpylxexpo/dnUvWqU-DXrhE7X33kmsN-m629HRPstaKXLtN1U_fTA) · Dec 20, 2026
+8. Setting up a recurring first-Monday grocery delivery to use a monthly card credit — same staples each month, approval on the total before it is submitted. · Dec 27, 2026
 
 ## Travel
 
@@ -91,6 +94,9 @@
 10. Organising family photo collections — consolidating yearbook, first-day and year-end card photos, building collection prints and wallpapers, printing address labels, and ordering prints for pickup. · Dec 13, 2026
 11. Setting up a school sick-day message shortcut — one message to my daughter's teacher and school office when she will be absent, sent only when I ask that day. · Dec 13, 2026
 12. Anti Feed — one passage every morning on my interests and passions, not work, with no feed to scroll and a log so nothing repeats. · Dec 20, 2026
+13. Writing Santa's reply letter for my daughter, decorating it for printing, and adding it to her Tooth Fairy Chronicles. · Dec 27, 2026
+14. Cataloguing my board games from shelf photos — owned and want lists kept as a record, not a shopping list, with corrections from what the photos missed. · Dec 27, 2026
+15. Cataloguing our whole family's books — my wife's, my daughter's and shared shelves, seeded from my reading list, cataloguing rather than collecting. · Dec 27, 2026
 
 ## Apps, Tools & Everyday Help
 
@@ -103,6 +109,9 @@
 7. Naming my assistant Dinga and choosing its avatar. · Dec 6, 2026
 8. Auditing my old blogs and digital accounts — inventorying sites and accounts, planning exports to GitHub, cancelling an unused domain connection, and setting keep-active checks. · Dec 13, 2026
 9. Building a books-to-read list from my bookmarks and reminders wish lists, deduplicated into one checklist. · Dec 13, 2026
-10. Building my own apps with Lovable in phased daily chunks — a running-challenge phone app, a portfolio viewer backed by a Cloudflare Worker, and planning a meeting-recording app to replace a paid notes tool. · Dec 20, 2026
+10. Building my own apps with Lovable in phased daily chunks — a running-challenge phone app, a portfolio viewer backed by a Cloudflare Worker, planning a meeting-recording app to replace a paid notes tool, and queuing my free daily build credits across my apps so none expire unused. · Dec 20, 2026
 11. Numbering and indexing my side chats and scheduled tasks — a searchable Thread Index kept in two copies and refreshed weekly — [Thread Index](https://github.com/rkrules/ai-apps-private/blob/main/thread-index.html) (private) · Dec 20, 2026
 12. Rebuilding chart and list images I drop in as clean, searchable pages · Dec 20, 2026
+13. Planning a password consolidation — picking one primary manager, then inventorying, importing and deduping, fixing weak and reused passwords, and adding passkeys and two-factor where I can. · Dec 27, 2026
+14. Connecting my family's Muses and setting the sharing rules — nothing shared with my wife's or my relative's Muse without my approval of the exact draft first. · Dec 27, 2026
+15. Organising my Facebook saved posts — taking stock of thousands of mostly unfiled saves and deciding how to sort them. · Dec 27, 2026
